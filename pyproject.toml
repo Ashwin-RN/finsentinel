@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "finsentinel"
+version = "0.1.0"
+description = "Confidence-gated financial news sentiment pipeline: FinBERT → Ollama → Keywords"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = ["finance", "nlp", "sentiment", "finbert", "llm", "news", "trading"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "requests>=2.31",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+]
+
+[project.optional-dependencies]
+finbert = [
+    "torch>=2.0",
+    "transformers>=4.35",
+]
+all = [
+    "torch>=2.0",
+    "transformers>=4.35",
+]
+
+[project.urls]
+Homepage = "https://github.com/Ashwin-RN/finsentinel"
+Repository = "https://github.com/Ashwin-RN/finsentinel"
+Issues = "https://github.com/Ashwin-RN/finsentinel/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["finsentinel*"]
